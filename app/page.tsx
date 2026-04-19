@@ -1,19 +1,26 @@
-import { Button } from "@/components/ui/button"
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-export default function Page() {
+import { JobForm } from "@/components/job-form";
+import { JobList } from "@/components/job-list";
+import { listJobs } from "@/lib/db/jobs";
+
+export default function DashboardPage() {
+  const jobs = listJobs();
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <main className="mx-auto max-w-2xl px-4 py-10">
+      <h1 className="mb-1 text-xl font-semibold">Loop</h1>
+      <p className="text-muted-foreground mb-8 text-sm">
+        Autonomous debugging &amp; testing agent
+      </p>
+
+      <div className="mb-8">
+        <JobForm />
       </div>
-    </div>
-  )
+
+      <h2 className="mb-3 text-sm font-medium">Jobs</h2>
+      <JobList jobs={jobs} />
+    </main>
+  );
 }
